@@ -1,0 +1,29 @@
+{
+  "name": "@ebbsync/server",
+  "version": "0.1.0",
+  "description": "Sync server for ebbsync: scoped change log, token permissions, gzip transport.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "ebbsync-server": "./dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "EBB_DEV_TOKENS=1 tsx watch --tsconfig tsconfig.json src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@ebbsync/core": "0.1.0"
+  }
+}
