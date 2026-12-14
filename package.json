@@ -1,0 +1,41 @@
+{
+  "name": "ebbsync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-first sync engine: local-first storage, automatic conflict merging, scoped partial sync.",
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core",
+    "packages/server",
+    "apps/demo"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "EBB_DEV_TOKENS=1 tsx watch --tsconfig packages/server/tsconfig.json packages/server/src/main.ts",
+    "dev:demo": "vite apps/demo --config apps/demo/vite.config.ts",
+    "build": "npm run build -w @ebbsync/core && npm run build -w @ebbsync/server && npm run build -w @ebbsync/demo",
+    "start": "node --env-file-if-exists=.env packages/server/dist/main.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p packages/core --noEmit && tsc -p packages/server --noEmit && tsc -p apps/demo --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "bench": "tsx bench/run.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.15.0",
+    "eslint": "^10.0.0",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "^17.0.0",
+    "prettier": "^3.6.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.0.0"
+  }
+}

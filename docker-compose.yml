@@ -1,0 +1,29 @@
+# Local demo: `docker compose up --build`, then open http://localhost:5173
+services:
+  server:
+    build:
+      context: .
+      target: server
+    environment:
+      # Public demo tokens. For a real deployment set EBB_TOKENS instead (see .env.example).
+      EBB_DEV_TOKENS: '1'
+      EBB_CORS_ORIGIN: http://localhost:5173
+    ports:
+      - '8787:8787'
+    volumes:
+      - ebbsync-data:/data
+    restart: unless-stopped
+
+  demo:
+    build:
+      context: .
+      target: demo
+      args:
+        VITE_SYNC_URL: http://localhost:8787
+    ports:
+      - '5173:80'
+    depends_on:
+      - server
+
+volumes:
+  ebbsync-data:
