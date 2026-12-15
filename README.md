@@ -4,7 +4,7 @@
 sync in the background when it comes back, and merge conflicting edits automatically, so no sale,
 stock change or edit is lost.
 
-[![CI](https://github.com/OWNER/ebbsync/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/ebbsync/actions/workflows/ci.yml)
+
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -97,7 +97,7 @@ No accounts or API keys are needed.
 ## Setup
 
 ```bash
-git clone https://github.com/OWNER/ebbsync.git
+git clone https://github.com/jennyefaiwa222-max/ebbsync.git
 cd ebbsync
 npm install
 cp .env.example .env   # optional for local dev, required for production settings
